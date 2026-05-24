@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Digital Space - Happy Birthday Tanisha!</title>
+    <!-- Import Font Premium dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fbcbc9 0%, #f6d5f7 50%, #fbe3e2 100%);
+            color: #5a4b41;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- HIASAN 1: Kelopak Mawar Gugur --- */
+        .petal {
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, #ffb3c6, #ff85a1);
+            border-radius: 100% 0% 100% 100% / 100% 0% 100% 100%;
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; transform: translateX(0) rotate(0deg); opacity: 0.8; }
+            100% { top: 110%; transform: translateX(120px) rotate(360deg); opacity: 0.1; }
+        }
+
+        /* --- HIASAN 2: Bintang Berkedip (Twinkle Stars) --- */
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: twinkle ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); patch-shadow: 0 0 10px #fff; }
+        }
+
+        /* --- HIASAN 3: Elemen Hati Interaktif Luapan Musik --- */
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 2;
+            animation: floatUpAndFade 4s ease-out forwards;
+        }
+
+        @keyframes floatUpAndFade {
+            0% { transform: translateY(100px) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-400px) translateX(50px) rotate(30deg); opacity: 0; }
+        }
+
+        /* --- Card Utama Aesthetic Berbingkai --- */
+        .container {
+            text-align: center;
+            background: rgba(255, 254, 252, 0.94);
+            padding: 50px 35px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(163, 116, 128, 0.25);
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            position: relative;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* Bingkai Ornamen Emas Ganda */
+        .inner-frame {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid #d4af37;
+            border-radius: 18px;
+            pointer-events: none;
+        }
+
+        .inner-frame::before, .inner-frame::after {
+            content: "";
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            border: 2px solid #b38f1d;
+        }
+        .inner-frame::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+        .inner-frame::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+        /* --- Desain Komponen Teks --- */
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #8c6239;
+            font-size: 2.1rem;
+            margin: 10px 0 5px 0;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        p.subtitle {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.4rem;
+            color: #c08552;
+            margin: 0 0 10px 0;
+        }
+
+        .infinity-heart {
+            font-size: 1.8rem;
+            color: #d4af37;
+            letter-spacing: 5px;
+        }
+
+        .hbd-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            color: #b76e79;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin: 15px 0 20px 0;
+        }
+
+        /* --- Live Counter Premium --- */
+        .counter-box {
+            background: linear-gradient(135deg, #fff3f5, #ffe5ec);
+            border: 1px solid #ffccd5;
+            border-radius: 16px;
+            padding: 20px 15px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(255,182,193,0.2);
+        }
+
+        /* Efek Kilauan Moving Sheen */
+        .counter-box::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 30%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: rotate(30deg);
+            animation: sheen 4s infinite linear;
+        }
+
+        @keyframes sheen {
+            0% { left: -60%; }
+            100% { left: 140%; }
+        }
+
+        .counter-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #8c6239;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .timer-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .time-block {
+            flex: 1;
+            margin: 0 4px;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 12px 2px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(183,110,121,0.08);
+            border: 1px solid rgba(255, 204, 213, 0.5);
+        }
+
+        .time-number {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #b76e79;
+            display: block;
+        }
+
+        .time-label {
+            font-size: 0.7rem;
+            color: #a39489;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* --- Surat Ucapan Romantis --- */
+        .message {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin: 25px 0 15px 0;
+            border-top: 1px dashed #e1d5c9;
+            padding-top: 20px;
+            text-align: justify;
+            color: #6b5b52;
+        }
+
+        /* --- Sektor Musik & Equalizer --- */
+        .music-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .music-btn {
+            background: linear-gradient(135deg, #b76e79, #9c525e);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(183, 110, 121, 0.4);
+        }
+
+        .music-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(183, 110, 121, 0.6);
+        }
+
+        .eq-container {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 15px;
+            width: 25px;
+            margin-top: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .eq-bar {
+            width: 3px;
+            background-color: #b76e79;
+            height: 100%;
+            transform-origin: bottom;
+        }
+
+        .playing .eq-container { opacity: 1; }
+        .playing .eq-bar:nth-child(1) { animation: bounce 0.5s ease infinite alternate; }
+        .playing .eq-bar:nth-child(2) { animation: bounce 0.8s ease infinite alternate 0.2s; }
+        .playing .eq-bar:nth-child(3) { animation: bounce 0.6s ease infinite alternate 0.1s; }
+        .playing .eq-bar:nth-child(4) { animation: bounce 0.7s ease infinite alternate 0.3s; }
+
+        @keyframes bounce {
+            0% { transform: scaleY(0.2); }
+            100% { transform: scaleY(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Musik Latar Baru: Musik Piano Klasik Romantis & Lembut -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="container">
+        <!-- Frame Ornamen Dalam -->
+        <div class="inner-frame"></div>
+
+        <h1>Shafwan & Tanisha</h1>
+        <p class="subtitle">Our Happy Place</p>
+        
+        <div class="infinity-heart">✨♾️❤️♾️✨</div>
+        <div class="hbd-title">Happy 19th Level Up, My Love!</div>
+
+        <!-- Grid Counter Live Timer -->
+        <div class="counter-box">
+            <div class="counter-title">Udah barengan selama:</div>
+            <div class="timer-grid">
+                <div class="time-block"><span class="time-number" id="days">00</span><span class="time-label">Hari</span></div>
+                <div class="time-block"><span class="time-number" id="hours">00</span><span class="time-label">Jam</span></div>
+                <div class="time-block"><span class="time-number" id="minutes">00</span><span class="time-label">Menit</span></div>
+                <div class="time-block"><span class="time-number" id="seconds">00</span><span class="time-label">Detik</span></div>
+            </div>
+        </div>
+
+        <!-- Surat Ucapan Manis -->
+        <div class="message">
+            <p>"Haii sayang kuu happy level up yaaaa, makasih udahh selalu ada buat aku sampai saat ini dan selalu ngertiin aku. Dihari ulang tahun kamu yang 19 ini ... semoga menjadi Tanisha yang selalu berusaha lebih baik lagi, jangan pernah iri dan minder dengan orang lain yaa, karena semua hal yang kamu lakukan itu blm tentu orang lain kuat atau bisa ngelakuin nya. I love you my future."</p>
+        </div>
+
+        <!-- Pemutar Audio & Equalizer -->
+        <div class="music-section" id="musicWrapper">
+            <button class="music-btn" onclick="toggleMusic()" id="musicBtn">🎵 Putar Lagu Kita</button>
+            <div class="eq-container">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tanggal Jadian: 12 September 2025
+        const startDate = new Date(2025, 8, 12, 0, 0, 0); 
+
+        function updateCounter() {
+            const now = new Date();
+            const difference = now - startDate;
+
+            const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+            document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // Handler Pemutar Musik + Trigger Hati Terbang
+        const music = document.getElementById("bg-music");
+        const btn = document.getElementById("musicBtn");
+        const wrapper = document.getElementById("musicWrapper");
+        let heartInterval;
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play().catch(err => console.log("Audio play diblokir browser, butuh interaksi user."));
+                btn.innerHTML = "⏸️ Jeda Musik";
+                wrapper.classList.add("playing");
+                // Efek Hati Mulai Menyembur pas lagu nyala
+                heartInterval = setInterval(createFloatingHeart, 300);
+            } else {
+                music.pause();
+                btn.innerHTML = "🎵 Putar Lagu Kita";
+                wrapper.classList.remove("playing");
+                clearInterval(heartInterval);
+            }
+        }
+
+        // Generate Kelopak Mawar Gugur
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            const size = Math.random() * 15 + 10;
+            petal.style.width = size + 'px';
+            petal.style.height = (size + 5) + 'px';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            document.body.appendChild(petal);
+            setTimeout(() => { petal.remove(); }, 10000);
+        }
+        setInterval(createPetal, 400);
+
+        // Generate Bintang Tumblrs Berkedip di Background
+        function createStar() {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 3 + 1; // 1px - 4px
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+            document.body.appendChild(star);
+        }
+        // Buat 40 bintang sekaligus di awal
+        for(let i=0; i<40; i++) { createStar(); }
+
+        // Generate Love Terbang Spesial Pas Lagu Jalan
+        const heartTypes = ['💖', '✨', '🌸', '❤️', '💕'];
+        function createFloatingHeart() {
+            const card = document.querySelector('.container');
+            const rect = card.getBoundingClientRect();
+            
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            // Atur posisi memancar dari bawah card utama
+            heart.style.left = (rect.left + (rect.width / 2) + (Math.random() * 100 - 50)) + 'px';
+            heart.style.top = (rect.bottom - 40) + 'px';
+            
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+    </script>
+
+</body>
+</html>
